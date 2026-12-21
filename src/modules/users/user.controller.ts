@@ -1,5 +1,4 @@
 import { Request, Response } from "express";
-import { pool } from "../../db/index.js";
 import { userService } from "./users.service.js";
 
 

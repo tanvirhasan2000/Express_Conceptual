@@ -3,6 +3,7 @@ import { Pool } from "pg";
 import { authService } from "./auth.service.js";
 
 const loginUser=async (req:Request,res:Response)=>{
+    console.log("Auth Controller");
     try {
         const result = await authService.logUserIntoDb(req.body);
         res.status(200).json({

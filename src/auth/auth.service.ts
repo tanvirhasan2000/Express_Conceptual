@@ -4,6 +4,7 @@ import jwt from "jsonwebtoken";
 
 
 const logUserIntoDb = async(payload:{email:string , password:string})=>{
+    console.log("login users:");
     // check user exist 
     // check password match , 
     // check user status (active)
@@ -27,12 +28,11 @@ const logUserIntoDb = async(payload:{email:string , password:string})=>{
     const jwtPayload = {
         id:user.rows[0].id,
         name:user.rows[0].name,
-        email:user.rows[0].email
+        email:user.rows[0].email,
+        role:user.rows[0].role
     }
     // generating jwt token 
-    const accessToken = jwt.sign(jwtPayload,"sfasdf",{
-        expiresIn:"1d",
-    });
+    const accessToken = jwt.sign(jwtPayload,"sfasdf",{expiresIn:"1d"});
     
 
       return accessToken;

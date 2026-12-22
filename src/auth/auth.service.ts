@@ -33,9 +33,10 @@ const logUserIntoDb = async(payload:{email:string , password:string})=>{
     }
     // generating jwt token 
     const accessToken = jwt.sign(jwtPayload,"sfasdf",{expiresIn:"1d"});
+    const refreshtoken = jwt.sign(jwtPayload,"asdf",{expiresIn:"7D"})
     
 
-      return accessToken;
+      return {refreshtoken,accessToken} ;
 }
 export const authService = {
     logUserIntoDb

@@ -6,6 +6,15 @@ const loginUser=async (req:Request,res:Response)=>{
     console.log("Auth Controller");
     try {
         const result = await authService.logUserIntoDb(req.body);
+        const {refreshtoken}=result;
+        res.cookie("refreshtoken",refreshtoken,{
+            secure:false,// http->false 
+            httpOnly:true,// prevent xss attack 
+            sameSite:"lax", //"none","strict"->only provided site , "lax"->csrf 
+            // maxAge:
+            path: "/",
+            domain:"localhost",
+        })
         res.status(200).json({
             success:true,
             message:"User Login SuccessFully...",
@@ -20,6 +29,9 @@ const loginUser=async (req:Request,res:Response)=>{
     })}
 
 }
+const refreshToken={
+
+}
 export const authController={
-    loginUser
+    loginUser,refreshToken
 }

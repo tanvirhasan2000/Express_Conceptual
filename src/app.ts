@@ -8,6 +8,7 @@ import { profileRoute } from "./modules/profile/profile.route.js";
 import logger from "./middleware/logger.js";
 import { authRouter } from "./auth/auth.route.js";
 import globalErrorHandler from "./middleware/globalErrorHandler.js";
+import cookieParser from "cookie-parser";
 // connect middle were 
 app.use(express.json());
 app.use(express.text());
@@ -22,7 +23,7 @@ const corsOptions ={
   optionsSuccessStatus:200
 }
 app.use(cors(corsOptions));
-
+app.use(cookieParser ());
 
 app.use("/api/v1/users", userRoute);
 app.use("/api/v1/profile", profileRoute)
